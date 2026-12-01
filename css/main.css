@@ -1991,3 +1991,7 @@ img {
 }
 .form-success .btn-secondary { background: #fff; color: var(--primary-blue); }
 .hero-copy .badge { white-space: nowrap; }
+.footer .dino-link { display: flex; gap: .75rem; align-items: flex-start; }
+.footer .dino-link img { width: 40px; height: 40px; border-radius: 10px; flex: none; }
+.footer .dino-link img { width: 44px !important; height: 44px !important; max-width: none !important; min-width: 44px; object-fit: cover; }
+.footer .dino-link > a { flex: none; display: block; }
