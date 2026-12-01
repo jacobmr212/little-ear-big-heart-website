@@ -17,35 +17,18 @@ document.addEventListener('DOMContentLoaded', function() {
             e.stopPropagation();
             languageDropdown.classList.toggle('show');
         });
-
-        // Close dropdown when clicking outside
         document.addEventListener('click', function() {
             languageDropdown.classList.remove('show');
         });
-
-        // Handle language selection
-        const languageLinks = languageDropdown.querySelectorAll('a');
-        languageLinks.forEach(link => {
+        languageDropdown.querySelectorAll('a').forEach(link => {
             link.addEventListener('click', function(e) {
                 e.preventDefault();
-                const lang = this.dataset.lang;
-                translatePage(lang);
-                currentLang.textContent = lang.toUpperCase();
                 languageDropdown.classList.remove('show');
-                localStorage.setItem('preferredLanguage', lang);
+                setLanguage(this.dataset.lang);
             });
         });
-
-        // Check if page is already translated and update UI
-        const savedLang = localStorage.getItem('preferredLanguage');
-        if (savedLang && savedLang !== 'en') {
-            currentLang.textContent = savedLang.toUpperCase();
-            // Only load Google Translate on first visit or if not already loaded
-            if (!document.body.classList.contains('translated-ltr') && !document.body.classList.contains('translated-rtl')) {
-                loadGoogleTranslate();
-            }
-        }
     }
+    initLanguage();
 
     // ================================
     // MOBILE MENU TOGGLE
@@ -348,57 +331,92 @@ function isInViewport(element) {
 }
 
 // ================================
-// LANGUAGE TRANSLATION
+// LANGUAGE
+// Pages with window.LEBH_I18N use our own translations.
+// Other pages fall back to Google Translate.
 // ================================
-let googleTranslateLoaded = false;
+const LANGS = ['en', 'es', 'fr'];
 
+function savedLanguage() {
+    let lang = null;
+    try { lang = localStorage.getItem('preferredLanguage'); } catch (e) {}
+    if (!lang) {
+        const nav = (navigator.language || 'en').slice(0, 2).toLowerCase();
+        lang = LANGS.includes(nav) ? nav : 'en';
+    }
+    return LANGS.includes(lang) ? lang : 'en';
+}
+
+function setGoogCookie(lang) {
+    const host = window.location.hostname;
+    const exp = 'expires=Thu, 01 Jan 1970 00:00:00 UTC; ';
+    if (lang === 'en') {
+        document.cookie = 'googtrans=; ' + exp + 'path=/;';
+        document.cookie = 'googtrans=; ' + exp + 'path=/; domain=.' + host;
+    } else {
+        document.cookie = 'googtrans=/en/' + lang + '; path=/;';
+        document.cookie = 'googtrans=/en/' + lang + '; path=/; domain=.' + host;
+    }
+}
+
+function applyOwnTranslation(lang) {
+    const t = window.LEBH_I18N[lang] || window.LEBH_I18N.en;
+    document.documentElement.lang = lang;
+    document.title = t.title;
+    document.querySelectorAll('[data-i18n]').forEach(el => {
+        const v = t[el.dataset.i18n];
+        if (v !== undefined) el.innerHTML = v;
+    });
+    document.querySelectorAll('[data-i18n-ph]').forEach(el => { el.placeholder = t[el.dataset.i18nPh]; });
+    document.querySelectorAll('[data-cover]').forEach(el => { el.src = t.cover; el.alt = t.alt_cover; });
+    document.querySelectorAll('[data-guide]').forEach(el => { el.href = t.guide; });
+}
+
+function initLanguage() {
+    const lang = savedLanguage();
+    const label = document.getElementById('currentLang');
+    if (label) label.textContent = lang.toUpperCase();
+    if (window.LEBH_I18N) {
+        setGoogCookie('en');
+        applyOwnTranslation(lang);
+    } else if (lang !== 'en') {
+        setGoogCookie(lang);
+        loadGoogleTranslate();
+    }
+}
+
+function setLanguage(lang) {
+    if (!LANGS.includes(lang)) lang = 'en';
+    try { localStorage.setItem('preferredLanguage', lang); } catch (e) {}
+    const label = document.getElementById('currentLang');
+    if (label) label.textContent = lang.toUpperCase();
+    if (window.LEBH_I18N) {
+        applyOwnTranslation(lang);
+        return;
+    }
+    setGoogCookie(lang);
+    window.location.reload();
+}
+
+let googleTranslateLoaded = false;
 function loadGoogleTranslate() {
     if (googleTranslateLoaded) return;
-
     googleTranslateLoaded = true;
-
-    // Add hidden div for Google Translate
     if (!document.getElementById('google_translate_element')) {
         const div = document.createElement('div');
         div.id = 'google_translate_element';
         div.style.display = 'none';
         document.body.appendChild(div);
     }
-
+    window.googleTranslateElementInit = function() {
+        new window.google.translate.TranslateElement({
+            pageLanguage: 'en',
+            includedLanguages: 'es,fr',
+            autoDisplay: false
+        }, 'google_translate_element');
+    };
     const script = document.createElement('script');
     script.src = 'https://translate.google.com/translate_a/element.js?cb=googleTranslateElementInit';
     script.async = true;
     document.head.appendChild(script);
-
-    window.googleTranslateElementInit = function() {
-        new window.google.translate.TranslateElement({
-            pageLanguage: 'en',
-            includedLanguages: 'es',
-            layout: window.google.translate.TranslateElement.InlineLayout.SIMPLE,
-            autoDisplay: false
-        }, 'google_translate_element');
-    };
-}
-
-function translatePage(lang) {
-    if (lang === 'en') {
-        // Remove cookies and reload once
-        localStorage.removeItem('preferredLanguage');
-        document.cookie = 'googtrans=; expires=Thu, 01 Jan 1970 00:00:00 UTC; path=/;';
-        document.cookie = 'googtrans=; expires=Thu, 01 Jan 1970 00:00:00 UTC; path=/; domain=.' + window.location.hostname;
-        window.location.reload();
-        return;
-    }
-
-    // Set cookie and reload once
-    const cookieValue = '/en/' + lang;
-    document.cookie = 'googtrans=' + cookieValue + '; path=/;';
-    document.cookie = 'googtrans=' + cookieValue + '; path=/; domain=.' + window.location.hostname;
-
-    loadGoogleTranslate();
-
-    // Reload only once
-    setTimeout(() => {
-        window.location.reload();
-    }, 100);
 }

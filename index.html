@@ -6,7 +6,7 @@
     <meta name="description" content="Little Ear, Big Heart - A children's book about Microtia, difference, and self-acceptance by Jacob Rosales">
     <meta name="keywords" content="Microtia, children's book, diversity, inclusion, self-acceptance">
     <title>Little Ear, Big Heart | A Story About Being Perfectly You</title>
-    <link rel="stylesheet" href="css/main.css?v=20261201c">
+    <link rel="stylesheet" href="css/main.css?v=20261201d">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700;800&family=Quicksand:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -19,9 +19,9 @@
                 <img src="images/logo-alternate.png" alt="Little Ear, Big Heart" class="nav-logo">
             </a>
             <ul class="nav-menu">
-                <li><a href="#book">The Book</a></li>
-                <li><a href="#microtia">Microtia</a></li>
-                <li><a href="#author">Why I Wrote It</a></li>
+                <li><a href="#book" data-i18n="nav_book">The Book</a></li>
+                <li><a href="#microtia" data-i18n="nav_microtia">Microtia</a></li>
+                <li><a href="#author" data-i18n="nav_author">Why I Wrote It</a></li>
                 <li class="language-switcher">
                     <button id="languageToggle" aria-label="Switch language">
                         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
@@ -34,9 +34,10 @@
                     <div class="language-dropdown" id="languageDropdown">
                         <a href="#" data-lang="en">English</a>
                         <a href="#" data-lang="es">Español</a>
+                        <a href="#" data-lang="fr">Français</a>
                     </div>
                 </li>
-                <li><a href="#notify" class="nav-cta">Free Guide</a></li>
+                <li><a href="#notify" class="nav-cta" data-i18n="nav_cta">Free Guide</a></li>
             </ul>
             <button class="mobile-menu-toggle" aria-label="Toggle menu">
                 <span></span>
@@ -50,13 +51,13 @@
     <header class="hero hero-book">
         <div class="container">
             <div class="hero-grid">
-                <img src="images/new-cover-front.jpg" alt="Little Ear, Big Heart book cover" class="hero-cover">
+                <img src="images/new-cover-front-en.jpg" alt="Little Ear, Big Heart book cover" class="hero-cover" data-cover>
                 <div class="hero-copy">
-                    <span class="badge">Revised edition coming soon</span>
-                    <h1>Little Ear,<br>Big Heart</h1>
-                    <p class="subtitle">A picture book about microtia, friendship and being perfectly you. For ages 3 to 7.</p>
-                    <a href="#notify" class="btn btn-primary">Get the Free Family Guide</a>
-                    <p class="hero-note">Free printable with a note for grown-ups, questions to talk about, a drawing page and bookmarks.</p>
+                    <span class="badge" data-i18n="badge">Revised edition coming soon</span>
+                    <h1 data-i18n="h1">Little Ear,<br>Big Heart</h1>
+                    <p class="subtitle" data-i18n="subtitle">A picture book about microtia, friendship and being perfectly you. For ages 3 to 7.</p>
+                    <a href="#notify" class="btn btn-primary" data-i18n="hero_cta">Get the Free Family Guide</a>
+                    <p class="hero-note" data-i18n="hero_note">Free printable with a note for grown-ups, questions to talk about, a drawing page and bookmarks.</p>
                 </div>
             </div>
         </div>
@@ -67,39 +68,39 @@
     <section id="book" class="book-evolution">
         <div class="container">
             <div class="section-header">
-                <h2>The Book</h2>
+                <h2 data-i18n="book_h">The Book</h2>
                 <div class="underline"></div>
-                <p class="section-description">Sam has a zest for life, a best friend named Alex, and one little ear. When a new kid at school doesn't understand, Sam stands tall and shows everyone that being different is one of the most beautiful things about us.</p>
+                <p class="section-description" data-i18n="book_desc">Sam has a zest for life, a best friend named Alex, and one little ear. When a new kid at school doesn't understand, Sam stands tall and shows everyone that being different is one of the most beautiful things about us.</p>
             </div>
             <div class="edition-comparison">
                 <div class="edition new-edition">
-                    <div class="edition-label">Revised Edition (2026)</div>
+                    <div class="edition-label" data-i18n="ed_new">Revised Edition (2026)</div>
                     <div class="book-cover-wrapper">
-                        <img src="images/new-cover-front.jpg" alt="Little Ear, Big Heart revised edition cover" class="book-cover">
+                        <img src="images/new-cover-front-en.jpg" alt="Little Ear, Big Heart revised edition cover" class="book-cover" data-cover>
                     </div>
                     <div class="edition-details">
                         <ul class="new-features">
-                            <li>Endar N.'s original illustrations</li>
-                            <li>A note for grown-ups about microtia</li>
-                            <li>Questions to talk about together</li>
-                            <li>English, Spanish and French</li>
+                            <li data-i18n="f1">Endar N.'s original illustrations</li>
+                            <li data-i18n="f2">A note for grown-ups about microtia</li>
+                            <li data-i18n="f3">Questions to talk about together</li>
+                            <li data-i18n="f4">English, Spanish and French</li>
                         </ul>
                     </div>
                 </div>
                 <div class="edition old-edition">
-                    <div class="edition-label">First Edition (2023)</div>
+                    <div class="edition-label" data-i18n="ed_old">First Edition (2023)</div>
                     <div class="book-cover-wrapper">
                         <img src="images/old-cover-front.png" alt="Little Ear, Big Heart first edition cover" class="book-cover">
                     </div>
                     <div class="edition-details">
-                        <p>The original edition, still available now.</p>
-                        <p><a href="https://www.amazon.com/dp/B0C9S7QZJ7" target="_blank" rel="noopener noreferrer" class="resource-link">See it on Amazon →</a></p>
+                        <p data-i18n="old_p">The original edition, still available now.</p>
+                        <p><a href="https://www.amazon.com/dp/B0C9S7QZJ7" target="_blank" rel="noopener noreferrer" class="resource-link" data-i18n="old_link">See it on Amazon →</a></p>
                     </div>
                 </div>
             </div>
             <div class="story-quote">
                 <blockquote>
-                    <p>"Being different is one of the most beautiful things about us."</p>
+                    <p data-i18n="quote">"Being different is one of the most beautiful things about us."</p>
                 </blockquote>
             </div>
         </div>
@@ -110,17 +111,17 @@
         <div class="container">
             <div class="microtia-content">
                 <div class="microtia-text">
-                    <h2>What is Microtia?</h2>
+                    <h2 data-i18n="mic_h">What is Microtia?</h2>
                     <div class="underline"></div>
-                    <p>Microtia is a big word for a "little ear." A child is born with an outer ear that is smaller or shaped differently. It can affect one ear or both.</p>
-                    <p>A little ear doesn't mean a little spirit. Kids with microtia are perfect just the way they are.</p>
+                    <p data-i18n="mic_p1">Microtia is a big word for a "little ear." A child is born with an outer ear that is smaller or shaped differently. It can affect one ear or both.</p>
+                    <p data-i18n="mic_p2">A little ear doesn't mean a little spirit. Kids with microtia are perfect just the way they are.</p>
                 </div>
                 <div class="microtia-visual">
                     <div class="info-card">
-                        <h4>Resources for Families</h4>
-                        <p><a href="about-microtia.html" class="resource-link">About microtia →</a></p>
-                        <p><a href="support-groups.html" class="resource-link">Support groups →</a></p>
-                        <p><a href="educational-resources.html" class="resource-link">For teachers and parents →</a></p>
+                        <h4 data-i18n="res_h">Resources for Families</h4>
+                        <p><a href="about-microtia.html" class="resource-link" data-i18n="res1">About microtia →</a></p>
+                        <p><a href="support-groups.html" class="resource-link" data-i18n="res2">Support groups →</a></p>
+                        <p><a href="educational-resources.html" class="resource-link" data-i18n="res3">For teachers and parents →</a></p>
                     </div>
                 </div>
             </div>
@@ -135,12 +136,12 @@
                     <img src="images/family-pumpkin.jpg" alt="The Rosales family at the pumpkin patch" class="family-photo">
                 </div>
                 <div class="author-text">
-                    <h2>Why I Wrote It</h2>
+                    <h2 data-i18n="au_h">Why I Wrote It</h2>
                     <div class="underline"></div>
-                    <p class="author-bio">I'm Jacob Rosales. I wrote <em>Little Ear, Big Heart</em> for my daughter Nellie, who was born with microtia in 2022.</p>
-                    <p>When I looked for a children's book about microtia, I had a hard time finding one. So I wrote my own.</p>
-                    <p>My wife and I never treat Nellie's difference as a deficit. When people stare, we invite them to ask questions. This book is our way of having that conversation with every family and every classroom.</p>
-                    <p class="author-dedication">"To Nellie. You are perfect exactly as you are."</p>
+                    <p class="author-bio" data-i18n="au1">I'm Jacob Rosales. I wrote <em>Little Ear, Big Heart</em> for my daughter Nellie, who was born with microtia in 2022.</p>
+                    <p data-i18n="au2">When I looked for a children's book about microtia, I had a hard time finding one. So I wrote my own.</p>
+                    <p data-i18n="au3">My wife and I never treat Nellie's difference as a deficit. When people stare, we invite them to ask questions. This book is our way of having that conversation with every family and every classroom.</p>
+                    <p class="author-dedication" data-i18n="au4">"To Nellie. You are perfect exactly as you are."</p>
                 </div>
             </div>
         </div>
@@ -150,23 +151,23 @@
     <section id="notify" class="notify">
         <div class="container">
             <div class="notify-content">
-                <h2>Get the Free Family Guide</h2>
+                <h2 data-i18n="n_h">Get the Free Family Guide</h2>
                 <div class="underline"></div>
-                <p>A printable with a note for grown-ups, questions to talk about together, a drawing page and bookmarks. Great for home or the classroom. We'll also send one email when the revised edition is out.</p>
+                <p data-i18n="n_p">A printable with a note for grown-ups, questions to talk about together, a drawing page and bookmarks. Great for home or the classroom. We'll also send one email when the revised edition is out.</p>
                 <form class="notify-form" id="notifyForm" action="https://formspree.io/f/mpqwegww" method="POST">
                     <div class="form-group">
-                        <input type="email" id="email" name="email" placeholder="Enter your email" required>
-                        <button type="submit" class="btn btn-primary">Send Me the Guide</button>
+                        <input type="email" id="email" name="email" placeholder="Enter your email" data-i18n-ph="ph_email" required>
+                        <button type="submit" class="btn btn-primary" data-i18n="n_btn">Send Me the Guide</button>
                     </div>
-                    <p class="form-note">No spam. Unsubscribe anytime.</p>
+                    <p class="form-note" data-i18n="n_note">No spam. Unsubscribe anytime.</p>
                 </form>
                 <div class="form-success" id="formSuccess">
                     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                         <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path>
                         <polyline points="22 4 12 14.01 9 11.01"></polyline>
                     </svg>
-                    <p>Thank you! Here's your guide.</p>
-                    <a href="little-ear-big-heart-guide.pdf" class="btn btn-secondary" download>Download the Guide (PDF)</a>
+                    <p data-i18n="n_ok">Thank you! Here's your guide.</p>
+                    <a href="little-ear-big-heart-guide.pdf" class="btn btn-secondary" download data-i18n="n_dl" data-guide>Download the Guide (PDF)</a>
                 </div>
             </div>
         </div>
@@ -178,30 +179,31 @@
             <div class="footer-content">
                 <div class="footer-section footer-brand">
                     <img src="images/logo-main.png" alt="Little Ear, Big Heart" class="footer-logo">
-                    <p>A story about being different, being brave, and being perfectly you.</p>
+                    <p data-i18n="ft_tag">A story about being different, being brave, and being perfectly you.</p>
                 </div>
                 <div class="footer-section">
-                    <h4>For Families</h4>
+                    <h4 data-i18n="ft_fam">For Families</h4>
                     <ul>
-                        <li><a href="about-microtia.html">About Microtia</a></li>
-                        <li><a href="support-groups.html">Support Groups</a></li>
-                        <li><a href="educational-resources.html">For Teachers</a></li>
+                        <li><a href="about-microtia.html" data-i18n="ft1">About Microtia</a></li>
+                        <li><a href="support-groups.html" data-i18n="ft2">Support Groups</a></li>
+                        <li><a href="educational-resources.html" data-i18n="ft3">For Teachers</a></li>
                     </ul>
                 </div>
                 <div class="footer-section">
-                    <h4>Calm Screen Time</h4>
+                    <h4 data-i18n="ft_calm">Calm Screen Time</h4>
                     <ul>
-                        <li><a href="https://dinoville.app" target="_blank" rel="noopener">Dinoville</a>, a free learning game for ages 2 to 6. No ads.</li>
+                        <li><a href="https://dinoville.app" target="_blank" rel="noopener">Dinoville</a><span data-i18n="ft_dino">, a free learning game for ages 2 to 6. No ads.</span></li>
                     </ul>
                 </div>
             </div>
             <div class="footer-bottom">
-                <p>&copy; 2026 Jacob Rosales. All rights reserved.</p>
-                <p class="footer-tagline">Different is awesome.</p>
+                <p data-i18n="ft_copy">&copy; 2026 Jacob Rosales. All rights reserved.</p>
+                <p class="footer-tagline" data-i18n="ft_tagline">Different is awesome.</p>
             </div>
         </div>
     </footer>
 
-    <script src="js/main.js?v=20261201c"></script>
+    <script src="js/i18n.js?v=20261201d"></script>
+    <script src="js/main.js?v=20261201d"></script>
 </body>
 </html>
