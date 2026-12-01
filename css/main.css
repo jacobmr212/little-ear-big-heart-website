@@ -1965,3 +1965,11 @@ img {
 .book-evolution .new-features { display: inline-block; text-align: left; margin-bottom: 1.5rem; }
 .book-evolution .edition-details .btn { margin-top: .5rem; }
 .footer .footer-section li a[href*="dinoville"] { text-decoration: underline; }
+.hero .hero-buttons { justify-content: center; }
+.hero .hero-logo { max-width: 460px; margin: 0 auto; }
+.hero .hero-logo-wrapper { margin: 1rem auto 1.5rem; }
+.hero .subtitle { margin-bottom: 2rem; }
+.hero .badge { display: table; margin: 0 auto .5rem; }
+.hero .hero-logo-wrapper { display: block; }
+.hero .hero-text { text-align: center; }
+.hero .subtitle { text-wrap: balance; }
