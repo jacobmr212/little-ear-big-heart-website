@@ -362,7 +362,7 @@ function setGoogCookie(lang) {
 function applyOwnTranslation(lang) {
     const t = window.LEBH_I18N[lang] || window.LEBH_I18N.en;
     document.documentElement.lang = lang;
-    document.title = t.title;
+    document.title = t[document.body.dataset.titleKey || 'title'] || t.title;
     document.querySelectorAll('[data-i18n]').forEach(el => {
         const v = t[el.dataset.i18n];
         if (v !== undefined) el.innerHTML = v;
