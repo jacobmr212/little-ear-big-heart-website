@@ -1958,3 +1958,10 @@ img {
         max-width: 300px;
     }
 }
+
+/* Simplified homepage, Dec 2026 */
+.book-evolution .story-quote { margin-top: 4rem; }
+.book-evolution .edition-details { text-align: center; }
+.book-evolution .new-features { display: inline-block; text-align: left; margin-bottom: 1.5rem; }
+.book-evolution .edition-details .btn { margin-top: .5rem; }
+.footer .footer-section li a[href*="dinoville"] { text-decoration: underline; }
