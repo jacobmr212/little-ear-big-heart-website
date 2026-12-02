@@ -369,6 +369,7 @@ function applyOwnTranslation(lang) {
     });
     document.querySelectorAll('[data-i18n-ph]').forEach(el => { el.placeholder = t[el.dataset.i18nPh]; });
     document.querySelectorAll('[data-cover]').forEach(el => { el.src = t.cover; el.alt = t.alt_cover; });
+    document.querySelectorAll('[data-i18n-href]').forEach(el => { const v = t[el.dataset.i18nHref]; if (v) { el.href = v; if (v.startsWith('#')) { el.removeAttribute('target'); } else { el.target = '_blank'; } } });
     document.querySelectorAll('[data-guide]').forEach(el => { el.href = t.guide; });
 }
 
