@@ -1996,3 +1996,8 @@ img {
 .footer .dino-link img { width: 44px !important; height: 44px !important; max-width: none !important; min-width: 44px; object-fit: cover; }
 .footer .dino-link > a { flex: none; display: block; }
 .other-ed { margin-top: .9rem; font-size: .95rem; }
+.hero-book { padding-bottom: 9rem; }
+.hero-book .container { position: relative; z-index: 2; }
+@media (max-width: 900px) { .hero-book { padding-bottom: 8rem; } }
+.hero-note a { color: inherit; text-decoration: underline; }
+#book.book-evolution { padding-top: 3rem; }
