@@ -152,3 +152,12 @@ For questions about the book or website:
 ---
 
 **"Different is awesome. ❤️"**
+
+## Languages
+
+English pages live at the root, Spanish in `es/` and French in `fr/`.
+Edit only the English HTML and `js/i18n.js`, then run:
+
+    python3 .build/build_i18n.py
+
+That rebuilds `es/`, `fr/`, the hreflang tags, `sitemap.xml` and `robots.txt`. Never edit `es/` or `fr/` by hand.
