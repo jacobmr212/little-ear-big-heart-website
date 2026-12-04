@@ -421,3 +421,28 @@ function loadGoogleTranslate() {
     script.async = true;
     document.head.appendChild(script);
 }
+
+// Copy and print helpers for the resource pages
+document.addEventListener('click', function(e) {
+    const c = e.target.closest('[data-copy]');
+    if (c) {
+        const el = document.querySelector(c.dataset.copy);
+        const txt = el ? el.innerText : '';
+        const done = () => { const t = window.LEBH_I18N && window.LEBH_I18N[document.documentElement.lang || 'en']; const old = c.innerHTML; c.innerHTML = (t && t.copied) || 'Copied!'; setTimeout(() => { c.innerHTML = old; }, 1500); };
+        if (navigator.clipboard && navigator.clipboard.writeText) { navigator.clipboard.writeText(txt).then(done).catch(() => {}); }
+        else { const ta = document.createElement('textarea'); ta.value = txt; document.body.appendChild(ta); ta.select(); try { document.execCommand('copy'); done(); } catch (err) {} ta.remove(); }
+        return;
+    }
+    const p = e.target.closest('[data-print]');
+    if (p) {
+        const sec = document.querySelector(p.dataset.print);
+        if (!sec) return;
+        const clone = sec.cloneNode(true);
+        clone.querySelectorAll('button').forEach(b => b.remove());
+        clone.querySelectorAll('li').forEach(li => { const line = document.createElement('div'); line.style.cssText = 'border-bottom:1px solid #999;height:1.6em;margin:.3em 0 .6em'; li.appendChild(line); });
+        const w = window.open('', '_blank');
+        if (!w) { window.print(); return; }
+        w.document.write('<!DOCTYPE html><html><head><meta charset="utf-8"><title>' + document.title + '</title><style>body{font-family:Georgia,serif;padding:32px;color:#222}h2{font-family:sans-serif}li{margin:.4em 0}</style></head><body>' + clone.innerHTML + '<p style="margin-top:2em;font-size:12px;color:#666">littleearbigheart.com</p></body></html>');
+        w.document.close(); w.focus(); setTimeout(() => w.print(), 300);
+    }
+});
