@@ -149,7 +149,6 @@ document.addEventListener('DOMContentLoaded', function() {
 
                     // Store in localStorage to remember
                     localStorage.setItem('emailSubmitted', 'true');
-                    localStorage.setItem('subscriberEmail', email);
                 } else {
                     return response.json().then(data => {
                         if (data.errors) {
@@ -163,6 +162,32 @@ document.addEventListener('DOMContentLoaded', function() {
             .catch((error) => {
                 showFormError('Something went wrong. Please try again.');
             });
+        });
+    }
+
+    // ================================
+    // CONTACT FORM
+    // ================================
+    const contactForm = document.getElementById('contactForm');
+    if (contactForm) {
+        const status = document.getElementById('contactStatus');
+        const tr = (k, d) => { const t = window.LEBH_I18N && window.LEBH_I18N[document.documentElement.lang || 'en']; return (t && t[k]) || d; };
+        contactForm.addEventListener('submit', function(e) {
+            e.preventDefault();
+            const btn = contactForm.querySelector('button[type=submit]');
+            btn.disabled = true;
+            fetch(contactForm.action, { method: 'POST', body: new FormData(contactForm), headers: { 'Accept': 'application/json' } })
+                .then(r => {
+                    if (!r.ok) throw new Error('bad');
+                    contactForm.querySelectorAll('input, select, textarea, button').forEach(el => { el.disabled = true; });
+                    status.textContent = tr('ct_ok', "Thank you. We'll get back to you soon.");
+                    status.className = 'contact-status ok';
+                })
+                .catch(() => {
+                    btn.disabled = false;
+                    status.textContent = tr('ct_err', 'Something went wrong. Please try again.');
+                    status.className = 'contact-status err';
+                });
         });
     }
 

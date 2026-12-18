@@ -5,7 +5,7 @@ import json, re, os
 from bs4 import BeautifulSoup
 
 SITE = 'https://www.littleearbigheart.com'
-PAGES = ['index.html', 'about-microtia.html', 'support-groups.html', 'educational-resources.html']
+PAGES = ['index.html', 'about-microtia.html', 'support-groups.html', 'educational-resources.html', 'privacy.html']
 LANGS = ['en', 'es', 'fr']
 LOCALE = {'en': 'en_US', 'es': 'es_ES', 'fr': 'fr_FR'}
 DESC = {
@@ -21,6 +21,10 @@ DESC = {
   'en': "Support groups and communities for families of children with microtia and atresia, in English, Spanish and French, plus messages you can copy and send.",
   'es': "Grupos de apoyo y comunidades para familias de niños con microtia y atresia, en inglés, español y francés, con mensajes listos para copiar y enviar.",
   'fr': "Groupes de soutien et associations pour les familles d’enfants avec une microtie ou une atrésie, en anglais, espagnol et français, avec des messages prêts à envoyer."},
+ 'privacy.html': {
+  'en': "How Little Ear, Big Heart handles your information: what we collect through the guide and contact forms, who processes it, and how to ask us to delete it.",
+  'es': "Cómo trata Oreja pequeña, corazón grande sus datos: qué recopilamos con los formularios, quién los procesa y cómo pedirnos que los borremos.",
+  'fr': "Comment Petite oreille, grand cœur traite vos données : ce que nous collectons via les formulaires, qui les traite et comment en demander la suppression."},
  'educational-resources.html': {
   'en': "Help your child with microtia at school: a ready-to-send teacher letter, classroom tips, books and activities about kindness and differences.",
   'es': "Ayude a su hijo con microtia en la escuela: una carta lista para la maestra, consejos para el aula, libros y actividades sobre la amabilidad y las diferencias.",
@@ -49,6 +53,23 @@ def title_for(page, lang):
 def esc(v):
     return v.replace('&', '&amp;').replace('"', '&quot;').replace('<', '&lt;')
 
+BOOK = {'en': 'Little Ear, Big Heart', 'es': 'Oreja pequeña, corazón grande', 'fr': 'Petite oreille, grand cœur'}
+EDITIONS = [('en', 'https://a.co/d/01pvz0no'), ('es', 'https://www.amazon.com/dp/B0HTHZYK35'), ('fr', 'https://www.amazon.fr/dp/B0HWD3D35S')]
+
+def book_ld(lang):
+    ed = [{"@type": "Book", "name": BOOK[L], "bookEdition": "Revised edition (2026)", "inLanguage": L, "url": u,
+           "potentialAction": {"@type": "ReadAction", "target": u}} for L, u in EDITIONS]
+    ed.append({"@type": "Book", "name": BOOK["en"], "bookEdition": "First edition (2023)", "inLanguage": "en",
+               "url": "https://www.amazon.com/dp/B0C9S7QZJ7"})
+    data = {"@context": "https://schema.org", "@type": "Book", "name": BOOK[lang], "inLanguage": lang,
+            "url": url(lang, 'index.html'), "image": f"{SITE}/{T[lang]['cover']}",
+            "description": DESC['index.html'][lang],
+            "author": {"@type": "Person", "name": "Jacob Rosales"},
+            "illustrator": {"@type": "Person", "name": "Endar N."},
+            "typicalAgeRange": "3-7", "genre": "Children's picture book",
+            "about": {"@type": "Thing", "name": "Microtia"}, "workExample": ed}
+    return '<script type="application/ld+json">' + json.dumps(data, ensure_ascii=False) + '</script>'
+
 def set_head(text, lang, page):
     """Text-level head edits, so the English source keeps its formatting."""
     title = title_for(page, lang)
@@ -62,6 +83,8 @@ def set_head(text, lang, page):
              f'<meta property="og:image" content="{SITE}/{T[lang]["cover"]}">',
              f'<meta property="og:locale" content="{LOCALE[lang]}">',
              '<meta name="twitter:card" content="summary_large_image">']
+    if page == 'index.html':
+        tags.append(book_ld(lang))
     block = '    <!-- i18n-head -->\n' + ''.join(f'    {x}\n' for x in tags) + '    <!-- /i18n-head -->\n'
     text = re.sub(r'    <!-- i18n-head -->\n.*?<!-- /i18n-head -->\n', '', text, flags=re.S)
     text = re.sub(r'(<title>)(.*?)(</title>\n)', lambda m: m.group(1) + esc(title).replace('&quot;', '"') + m.group(3) + block, text, count=1, flags=re.S)
